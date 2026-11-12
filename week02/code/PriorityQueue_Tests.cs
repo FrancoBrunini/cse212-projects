@@ -46,6 +46,7 @@ public class PriorityQueueTests
     {
         var pq = new PriorityQueue();
 
+
         try
         {
             pq.Dequeue();
