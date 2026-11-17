@@ -21,9 +21,25 @@ public static class SetsAndMaps
     /// <param name="words">An array of 2-character words (lowercase, no duplicates)</param>
     public static string[] FindPairs(string[] words)
     {
-        // TODO Problem 1 - ADD YOUR CODE HERE
-        return [];
-    }
+HashSet<string> seenWords = new HashSet<string>();
+List<string> pairs = new List<string>();
+foreach (var word in words){
+
+string complement = $"{word[1]}{word[0]}";
+
+if(seenWords.Contains (complement)){
+
+pairs.Add($"{complement} & {word}");
+}
+else
+{
+                seenWords.Add(word);}
+
+
+}
+   return pairs.ToArray();
+
+}
 
     /// <summary>
     /// Read a census file and summarize the degrees (education)
@@ -38,12 +54,24 @@ public static class SetsAndMaps
     /// <returns>fixed array of divisors</returns>
     public static Dictionary<string, int> SummarizeDegrees(string filename)
     {
+
         var degrees = new Dictionary<string, int>();
         foreach (var line in File.ReadLines(filename))
         {
             var fields = line.Split(",");
-            // TODO Problem 2 - ADD YOUR CODE HERE
+            var degreeName = fields[3];
+            if (degreeName.Equals("education", StringComparison.OrdinalIgnoreCase))
+{
+    continue;
+}
+        if (degrees.ContainsKey(degreeName))
+        {
+            degrees[degreeName]++;
         }
+        else
+        {
+            degrees[degreeName] = 1;    
+        }}
 
         return degrees;
     }
@@ -66,9 +94,41 @@ public static class SetsAndMaps
     /// </summary>
     public static bool IsAnagram(string word1, string word2)
     {
-        // TODO Problem 3 - ADD YOUR CODE HERE
-        return false;
+        var charCounts = new Dictionary<char, int>();
+word1 = word1.Replace(" ", "").ToLower();
+word2 = word2.Replace(" ", "").ToLower();
+    foreach (var c in word1)
+{
+    if (charCounts.ContainsKey(c))
+    {
+        charCounts[c]++;
     }
+    else
+    {
+        charCounts[c] = 1;
+    }
+}
+    foreach (var c in word2)
+    {
+        if (!charCounts.ContainsKey(c))
+        {
+            return false;
+        }
+        charCounts[c]--;
+        if (charCounts[c] == 0)
+        {
+            charCounts.Remove(c);
+        }
+    }
+
+if (charCounts.Count == 0)
+{
+    return true;
+}
+else
+{
+    return false;
+}    }
 
     /// <summary>
     /// This function will read JSON (Javascript Object Notation) data from the 

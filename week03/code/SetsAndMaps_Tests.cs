@@ -17,7 +17,7 @@ public class FindPairsTests
     }
 
     [TestMethod]
-    public void FindPairs_OnePair()
+   public void FindPairs_OnePair()
     {
         var actual = SetsAndMaps.FindPairs(["ab", "bc", "cd", "de", "ba"]);
         var expected = new[] { "ba & ab" };
